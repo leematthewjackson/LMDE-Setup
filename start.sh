@@ -81,9 +81,16 @@ def canonical(binding):
     return Gtk.accelerator_name(key, mods) if key else binding.casefold()
 
 
+native_shortcuts = {
+    (base + '.wm', 'close'): ['<Alt>F4', '<Super>w'],
+    (base + '.media-keys', 'home'): ['<Super><Shift>f'],
+    (base + '.media-keys', 'terminal'): ['<Super>Return'],
+}
+
 targets = {canonical(b) for _, _, bindings in shortcuts for b in bindings}
-close_binding = canonical('<Super>w')
-targets.add(close_binding)
+# Alt+F4 is retained as a standard close-window binding, not reclaimed globally.
+targets.update(canonical(b) for bindings in native_shortcuts.values()
+               for b in bindings if b != '<Alt>F4')
 managed = {(name, command) for name, command, _ in shortcuts}
 # Do not silently steal shortcuts from unrelated custom commands.
 for key in ids:
@@ -100,13 +107,12 @@ for schema in [base, base + '.wm', base + '.media-keys']:
         if key == 'custom-list' or native.get_value(key).get_type_string() != 'as':
             continue
         old = native.get_strv(key)
-        if schema == base + '.wm' and key == 'close':
-            new = [b for b in old if canonical(b) not in targets or canonical(b) == close_binding]
-            for binding in ['<Alt>F4', '<Super>w']:
-                if canonical(binding) not in {canonical(b) for b in new}:
-                    new.append(binding)
-        else:
-            new = [b for b in old if canonical(b) not in targets]
+        requested = native_shortcuts.get((schema, key), [])
+        keep = {canonical(b) for b in requested}
+        new = [b for b in old if canonical(b) not in targets or canonical(b) in keep]
+        for binding in requested:
+            if canonical(binding) not in {canonical(b) for b in new}:
+                new.append(binding)
         if old != new and not native.set_strv(key, new):
             raise SystemExit('Could not update native shortcut: ' + key)
 
@@ -142,6 +148,9 @@ fi
 cat <<'DONE'
 
 Setup complete.
+  Super + Space          Native Mint menu (configure manually; see README)
+  Super + Enter          Default terminal
+  Super + Shift + F      Home folder (Nemo)
   Super + W              Close focused window (Alt + F4 also works)
   Super + Ctrl + V       CopyQ
   Super + E              Emote
