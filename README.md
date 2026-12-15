@@ -24,6 +24,14 @@ This replaces the menu's standalone Super binding. The installer deliberately le
 
 ### Run the installer
 
+Git is not installed by default on a fresh LMDE 7 installation. Install it before cloning the repository:
+
+```bash
+sudo apt install git
+```
+
+Then clone the repository and run the setup:
+
 ```bash
 git clone https://github.com/leematthewjackson/LMDE-Setup.git
 cd LMDE-Setup
@@ -31,8 +39,6 @@ bash start.sh
 ```
 
 Run as your normal desktop user, not with sudo. The script requests sudo where required for package installation. It does not automatically reboot the machine.
-
-If Git is not already installed, install it first with `sudo apt install git`.
 
 ## What it installs
 
