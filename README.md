@@ -29,7 +29,6 @@ If Git is not already installed, install it first with `sudo apt install git`.
 | CopyQ | Clipboard history | APT |
 | Flameshot | Screenshots | APT |
 | Nextcloud Desktop | File synchronisation | APT |
-| Rofi | Application launcher | APT |
 | Micro | Terminal text editor | APT |
 | FileZilla | FTP/SFTP client | APT |
 | Brave Origin | Web browser | Official Brave APT repository |
@@ -46,7 +45,7 @@ The script also installs curl if needed for the Brave repository setup. Firefox 
 - Adds the keyboard shortcuts below using Cinnamon's native settings.
 - Removes matching conflicting native key combinations while preserving unrelated bindings.
 - Stops if an unrelated custom shortcut already uses one of the requested combinations.
-- Adds searchable Shutdown and Reboot entries to Rofi using Cinnamon's native power dialogs.
+- Leaves the native Mint menu and power controls in place.
 - Configures ten fixed workspaces, leaving native workspace navigation unchanged.
 
 The shortcut configuration is designed to be repeatable without adding duplicate managed entries.
@@ -58,22 +57,17 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 | Shortcut | Action |
 |---|---|
 | Super + W / Alt + F4 | Close focused window |
-| Super + Space | Rofi application launcher |
 | Super + Ctrl + V | Toggle CopyQ clipboard history |
 | Super + E | Emote emoji picker |
 | Print Screen | Flameshot screenshot |
 | Super + Ctrl + Alt + C | Flameshot screenshot |
 
-Press **Super + Space** and search for **Shutdown** or **Reboot** to open the corresponding Cinnamon power dialog.
-
-Rofi launches on demand and does not need to run at startup. There are no additional application launch or workspace navigation shortcuts.
+Use the native Mint menu for application searches, shutdown and reboot. There are no additional application launch or workspace navigation shortcuts.
 
 ## Useful commands
 
 | Command | Purpose |
 |---|---|
-| `rofi -show drun` | Open the application launcher |
-| `rofi-theme-selector` | Preview and select a Rofi theme |
 | `copyq toggle` | Open or hide clipboard history |
 | `flameshot gui` | Capture a screenshot |
 | `flatpak run com.tomjwatson.Emote` | Open the emoji picker |
@@ -91,12 +85,11 @@ git pull --ff-only
 bash start.sh
 ```
 
-Adjust the directory if you cloned the repository elsewhere.
+Adjust the directory if you cloned the repository elsewhere. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Rofi using this project, remove it and its custom shortcut and power launchers separately.
 
 ## Manual setup
 
 - Sign in to Nextcloud, choose the folders to synchronise and enable its own launch-on-startup setting.
-- Choose a Rofi theme if desired.
 - Review CopyQ history and sensitive clipboard handling preferences.
 - Configure browser accounts and other personal application settings as required.
 
