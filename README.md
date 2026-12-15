@@ -10,6 +10,8 @@ Feel free to explore, adapt or play with the script on your own machines. This i
 
 Start with a fresh LMDE 7 installation and log in to Cinnamon. The script assumes the standard Mint desktop tools and Flathub are available.
 
+**Before running the script:** install all available system updates using Mint's Update Manager, then reboot into the updated system. Only run the setup after that reboot. The script asks you to confirm this before proceeding.
+
 ```bash
 git clone https://github.com/leematthewjackson/LMDE-Setup.git
 cd LMDE-Setup
