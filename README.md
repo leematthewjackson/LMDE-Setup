@@ -43,6 +43,8 @@ If Git is not already installed, install it first with `sudo apt install git`.
 | Nextcloud Desktop | File synchronisation | APT |
 | Micro | Terminal text editor | APT |
 | FileZilla | FTP/SFTP client | APT |
+| VLC | Media player | APT |
+| Sublime Text | Code editor | Official Sublime Text stable APT repository |
 | Brave Origin | Web browser | Official Brave APT repository |
 | Emote | Emoji picker | Flathub |
 | LocalSend | Local network file transfers | Flathub |
