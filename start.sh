@@ -8,6 +8,15 @@ if [[ $EUID -eq 0 ]]; then
     exit 1
 fi
 
+# Start from a fully updated vanilla LMDE installation.
+echo 'IMPORTANT: Only run this script after installing all available LMDE updates'
+echo 'and rebooting into the updated system following your vanilla installation.'
+read -r -p 'Have you updated LMDE and rebooted? [y/N] ' ready
+case "$ready" in
+    [yY]|[yY][eE][sS]) ;;
+    *) echo 'Please update LMDE and reboot before running this script.'; exit 1 ;;
+esac
+
 # 1. Applications (LMDE repositories and existing Flathub remote).
 echo '==> Install APT applications'
 sudo apt update
