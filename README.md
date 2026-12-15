@@ -12,6 +12,18 @@ Start with a fresh LMDE 7 installation and log in to Cinnamon. The script assume
 
 **Before running the script:** install all available system updates using Mint's Update Manager, then reboot into the updated system. Only run the setup after that reboot. The script asks you to confirm this before proceeding.
 
+### Pre-setup: Mint menu shortcut
+
+After updating and rebooting, set the native menu shortcut manually:
+
+1. Right-click the Mint menu on the panel and select **Configure**.
+2. Find the keyboard shortcut for opening and closing the menu.
+3. Set it to **Super + Space** and test it.
+
+This replaces the menu's standalone Super binding. The installer deliberately leaves the menu applet's configuration alone.
+
+### Run the installer
+
 ```bash
 git clone https://github.com/leematthewjackson/LMDE-Setup.git
 cd LMDE-Setup
@@ -56,13 +68,16 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 
 | Shortcut | Action |
 |---|---|
+| Super + Space | Native Mint menu (manual pre-setup) |
+| Super + Enter | Default terminal |
+| Super + Shift + F | Home folder (Nemo) |
 | Super + W / Alt + F4 | Close focused window |
 | Super + Ctrl + V | Toggle CopyQ clipboard history |
 | Super + E | Emote emoji picker |
 | Print Screen | Flameshot screenshot |
 | Super + Ctrl + Alt + C | Flameshot screenshot |
 
-Use the native Mint menu for application searches, shutdown and reboot. There are no additional application launch or workspace navigation shortcuts.
+Use the native Mint menu for application searches, shutdown and reboot. The terminal and file manager shortcuts use native Cinnamon actions, preserving existing non-conflicting bindings such as Ctrl + Alt + T. Workspace navigation remains unchanged.
 
 ## Useful commands
 
@@ -97,7 +112,7 @@ Adjust the directory if you cloned the repository elsewhere. The installer does 
 
 Cinnamon, Nemo, the native terminal, panels, themes, notifications, networking, power management, drivers and update management remain the responsibility of Linux Mint.
 
-MintyWM, additional application shortcuts, custom themes and optional development software are intentionally not part of this script.
+MintyWM, other application shortcuts, custom themes and optional development software are intentionally not part of this script.
 
 The individual setup steps have been used on my LMDE desktop, but the combined installer has not yet been fully tested on a fresh installation.
 
