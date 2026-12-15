@@ -103,6 +103,36 @@ Terminal=false
 Categories=System;
 DESKTOP
 
+# Release Grouped Window List's Super+number application shortcuts.
+# Cinnamon may retain the old grabs until the next login/reboot.
+echo '==> Disable Grouped Window List number shortcuts'
+/usr/bin/python3 - "$backup" <<'PY'
+import json
+import shutil
+import sys
+from pathlib import Path
+
+folder = Path.home() / ".config/cinnamon/spices/grouped-window-list@cinnamon.org"
+backup = Path(sys.argv[1]) / "grouped-window-list"
+found = False
+
+for path in folder.glob("*.json"):
+    data = json.loads(path.read_text())
+    if "super-num-hotkeys" not in data:
+        continue
+    found = True
+    if data["super-num-hotkeys"]["value"] is not False:
+        backup.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, backup / path.name)
+        data["super-num-hotkeys"]["value"] = False
+        path.write_text(json.dumps(data, indent=4) + "\n")
+        print("Disabled application shortcuts:", path)
+
+if not found:
+    print("Note: Grouped Window List setting not found. If Super+number conflicts",
+          "remain after reboot, disable its Super+number hotkeys in Applet Preferences.")
+PY
+
 # 4. Native Cinnamon shortcuts. Reuse entries created in earlier runs.
 echo '==> Configure keyboard shortcuts'
 /usr/bin/python3 - <<'PY'
@@ -137,6 +167,12 @@ native_shortcuts = {
     (base + '.media-keys', 'home'): ['<Super><Shift>f'],
     (base + '.media-keys', 'terminal'): ['<Super>Return'],
 }
+
+# Numbered workspaces: 1-9 and 0 for workspace 10.
+for i in range(1, 11):
+    digit = i % 10
+    native_shortcuts[(base + '.wm', f'switch-to-workspace-{i}')] = [f'<Super>{digit}']
+    native_shortcuts[(base + '.wm', f'move-to-workspace-{i}')] = [f'<Super><Shift>{digit}']
 
 targets = {canonical(b) for _, _, bindings in shortcuts for b in bindings}
 # Standard Alt-based bindings are retained, not reclaimed globally.
@@ -191,7 +227,7 @@ PY
 echo '==> Configure Timeline (3D) window switcher'
 gsettings set org.cinnamon alttab-switcher-style 'timeline'
 
-# 5. Ten standard Cinnamon workspaces, with native navigation unchanged.
+# 5. Ten fixed Cinnamon workspaces.
 echo '==> Configure ten workspaces'
 gsettings set org.cinnamon.muffin dynamic-workspaces false
 gsettings set org.cinnamon.desktop.wm.preferences num-workspaces 10
@@ -210,6 +246,8 @@ Setup complete.
   Super + W              Close focused window (Alt + F4 also works)
   Super + Tab            Switch windows (Alt + Tab also works)
   Super + Shift + Tab    Switch windows backwards (Alt + Shift + Tab also works)
+  Super + 1-9 / 0        Switch to workspace 1-9 / 10
+  Super + Shift + 1-9 / 0 Move window to workspace 1-9 / 10
   Super + Ctrl + V       CopyQ
   Super + E              Emote
   Print                  Flameshot
@@ -218,5 +256,6 @@ Setup complete.
 
 Nextcloud: sign in, select sync folders and enable launch on startup
 in the Nextcloud client if not already configured.
+Save your work and reboot to apply all settings and release old applet shortcuts.
 No automatic reboot. Cinnamon remains the native desktop.
 DONE
