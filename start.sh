@@ -54,6 +54,43 @@ Terminal=false
 X-GNOME-Autostart-enabled=true
 DESKTOP
 
+# Add searchable power actions to the native Mint menu.
+echo '==> Add searchable Shutdown, Reboot and Logout entries'
+mkdir -p "$HOME/.local/share/applications"
+
+cat > "$HOME/.local/share/applications/desktop-shutdown.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Shutdown
+Keywords=Power Off;Turn Off;
+Exec=cinnamon-session-quit --power-off
+Icon=system-shutdown
+Terminal=false
+Categories=System;
+DESKTOP
+
+cat > "$HOME/.local/share/applications/desktop-reboot.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Reboot
+Keywords=Restart;
+Exec=cinnamon-session-quit --reboot
+Icon=system-reboot
+Terminal=false
+Categories=System;
+DESKTOP
+
+cat > "$HOME/.local/share/applications/desktop-logout.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Logout
+Keywords=Sign Out;Log Off;
+Exec=cinnamon-session-quit --logout
+Icon=system-log-out
+Terminal=false
+Categories=System;
+DESKTOP
+
 # 4. Native Cinnamon shortcuts. Reuse entries created in earlier runs.
 echo '==> Configure keyboard shortcuts'
 /usr/bin/python3 - <<'PY'
@@ -165,7 +202,7 @@ Setup complete.
   Super + E              Emote
   Print                  Flameshot
   Super + Ctrl + Alt + C Flameshot
-  Use the native Cinnamon menu for applications and power actions.
+  Search Shutdown, Reboot or Logout in the native Mint menu for power actions.
 
 Nextcloud: sign in, select sync folders and enable launch on startup
 in the Nextcloud client if not already configured.
