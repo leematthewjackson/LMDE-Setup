@@ -12,6 +12,24 @@ Start with a fresh LMDE 7 installation and log in to Cinnamon. The script assume
 
 **Before running the script:** install all available system updates using Mint's Update Manager, then reboot into the updated system. Only run the setup after that reboot. The script asks you to confirm this before proceeding.
 
+### Pre-setup: NVIDIA graphics drivers
+
+If your machine has a supported NVIDIA graphics card, install the proprietary drivers manually before running the setup script. Skip this step on machines without NVIDIA graphics.
+
+```bash
+sudo apt update
+sudo apt install linux-headers-amd64 nvidia-driver
+sudo reboot
+```
+
+After rebooting, verify that the driver is working:
+
+```bash
+nvidia-smi
+```
+
+Secure Boot may require additional configuration, and older GPUs or newer kernels may require a different driver package. See the [Debian NVIDIA driver documentation](https://wiki.debian.org/NvidiaGraphicsDrivers) for compatibility details.
+
 ### Pre-setup: Mint menu shortcut
 
 After updating and rebooting, set the native menu shortcut manually:
