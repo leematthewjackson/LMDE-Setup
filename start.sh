@@ -20,7 +20,7 @@ esac
 # 1. Applications (LMDE repositories and existing Flathub remote).
 echo '==> Install APT applications'
 sudo apt update
-sudo apt install copyq flameshot nextcloud-desktop rofi micro filezilla
+sudo apt install copyq flameshot nextcloud-desktop micro filezilla
 
 echo '==> Install Brave Origin from the official Brave APT repository'
 sudo apt install curl
@@ -42,7 +42,7 @@ dconf dump /org/cinnamon/muffin/ > "$backup/muffin.dconf"
 dconf dump /org/cinnamon/desktop/wm/preferences/ > "$backup/wm-preferences.dconf"
 echo "==> Settings backed up to $backup"
 
-# 3. CopyQ autostart. Rofi does not need an autostart entry.
+# 3. CopyQ autostart.
 echo '==> Enable CopyQ at login'
 mkdir -p "$HOME/.config/autostart"
 cat > "$HOME/.config/autostart/copyq.desktop" <<'DESKTOP'
@@ -54,27 +54,7 @@ Terminal=false
 X-GNOME-Autostart-enabled=true
 DESKTOP
 
-# 4. Searchable power actions, using Cinnamon's own confirmation dialogs.
-echo '==> Add Shutdown and Reboot to Rofi'
-mkdir -p "$HOME/.local/share/applications"
-cat > "$HOME/.local/share/applications/desktop-shutdown.desktop" <<'DESKTOP'
-[Desktop Entry]
-Type=Application
-Name=Shutdown
-Exec=cinnamon-session-quit --power-off
-Icon=system-shutdown
-Terminal=false
-DESKTOP
-cat > "$HOME/.local/share/applications/desktop-reboot.desktop" <<'DESKTOP'
-[Desktop Entry]
-Type=Application
-Name=Reboot
-Exec=cinnamon-session-quit --reboot
-Icon=system-reboot
-Terminal=false
-DESKTOP
-
-# 5. Native Cinnamon shortcuts. Reuse entries created in earlier runs.
+# 4. Native Cinnamon shortcuts. Reuse entries created in earlier runs.
 echo '==> Configure keyboard shortcuts'
 /usr/bin/python3 - <<'PY'
 import gi
@@ -88,7 +68,6 @@ shortcuts = [
     ('CopyQ', 'copyq toggle', ['<Super><Ctrl>v']),
     ('Emote', 'flatpak run com.tomjwatson.Emote', ['<Super>e']),
     ('Flameshot', 'flameshot gui', ['Print', '<Super><Ctrl><Alt>c']),
-    ('Rofi', 'rofi -show drun', ['<Super>space']),
 ]
 
 
@@ -150,12 +129,12 @@ if not settings.set_strv('custom-list', ids):
 Gio.Settings.sync()
 PY
 
-# 6. Ten standard Cinnamon workspaces, with native navigation unchanged.
+# 5. Ten standard Cinnamon workspaces, with native navigation unchanged.
 echo '==> Configure ten workspaces'
 gsettings set org.cinnamon.muffin dynamic-workspaces false
 gsettings set org.cinnamon.desktop.wm.preferences num-workspaces 10
 
-# 7. Start CopyQ now if it is not already running.
+# 6. Start CopyQ now if it is not already running.
 if ! pgrep -u "$UID" -x copyq >/dev/null; then
     nohup copyq >/dev/null 2>&1 &
 fi
@@ -164,15 +143,13 @@ cat <<'DONE'
 
 Setup complete.
   Super + W              Close focused window (Alt + F4 also works)
-  Super + Space          Rofi
   Super + Ctrl + V       CopyQ
   Super + E              Emote
   Print                  Flameshot
   Super + Ctrl + Alt + C Flameshot
-  Search Shutdown/Reboot in Rofi for power actions.
+  Use the native Cinnamon menu for applications and power actions.
 
 Nextcloud: sign in, select sync folders and enable launch on startup
 in the Nextcloud client if not already configured.
-Optional: run rofi-theme-selector to choose a theme manually.
 No automatic reboot. Cinnamon remains the native desktop.
 DONE
