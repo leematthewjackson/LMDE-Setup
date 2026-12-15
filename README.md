@@ -1,0 +1,108 @@
+# LMDE Setup
+
+My personal setup for Linux Mint Debian Edition (LMDE) 7 with Cinnamon on X11.
+
+The aim is to keep Linux Mint as vanilla as possible while adding the applications and keyboard shortcuts I use every day. No replacement desktop environment, custom window manager or unnecessary system changes.
+
+Feel free to explore, adapt or play with the script on your own machines. This is a personal project, provided as-is, and no support is offered. Review the script before running it and use it at your own risk.
+
+## Installation
+
+Start with a fresh LMDE 7 installation and log in to Cinnamon. The script assumes the standard Mint desktop tools and Flathub are available.
+
+```bash
+git clone https://github.com/leematthewjackson/LMDE-Setup.git
+cd LMDE-Setup
+bash start.sh
+```
+
+Run as your normal desktop user, not with sudo. The script requests sudo where required for package installation. It does not automatically reboot the machine.
+
+If Git is not already installed, install it first with `sudo apt install git`.
+
+## What it installs
+
+| Application | Purpose | Source |
+|---|---|---|
+| CopyQ | Clipboard history | APT |
+| Flameshot | Screenshots | APT |
+| Nextcloud Desktop | File synchronisation | APT |
+| Rofi | Application launcher | APT |
+| Micro | Terminal text editor | APT |
+| FileZilla | FTP/SFTP client | APT |
+| Brave Origin | Web browser | Official Brave APT repository |
+| Emote | Emoji picker | Flathub |
+| LocalSend | Local network file transfers | Flathub |
+| Gear Lever | AppImage management | Flathub |
+
+The script also installs curl if needed for the Brave repository setup. Firefox and the existing native Mint applications remain installed.
+
+## What it configures
+
+- Backs up Cinnamon keyboard, Muffin and window manager preference settings to a timestamp-independent, uniquely named `~/lmde-setup-backup.XXXXXXXX` directory (the X characters are replaced with a random suffix).
+- Enables CopyQ at login and starts it immediately if it is not already running.
+- Adds the keyboard shortcuts below using Cinnamon's native settings.
+- Removes matching conflicting native key combinations while preserving unrelated bindings.
+- Stops if an unrelated custom shortcut already uses one of the requested combinations.
+- Adds searchable Shutdown and Reboot entries to Rofi using Cinnamon's native power dialogs.
+- Configures ten fixed workspaces, leaving native workspace navigation unchanged.
+
+The shortcut configuration is designed to be repeatable without adding duplicate managed entries.
+
+## Keyboard shortcuts
+
+Super is the Windows key (or the Command key on a typical Apple keyboard under Linux, depending on keyboard mapping).
+
+| Shortcut | Action |
+|---|---|
+| Super + Space | Rofi application launcher |
+| Super + Ctrl + V | Toggle CopyQ clipboard history |
+| Super + E | Emote emoji picker |
+| Print Screen | Flameshot screenshot |
+| Super + Ctrl + Alt + C | Flameshot screenshot |
+
+Press **Super + Space** and search for **Shutdown** or **Reboot** to open the corresponding Cinnamon power dialog.
+
+Rofi launches on demand and does not need to run at startup. There are no additional application launch or workspace navigation shortcuts.
+
+## Useful commands
+
+| Command | Purpose |
+|---|---|
+| `rofi -show drun` | Open the application launcher |
+| `rofi-theme-selector` | Preview and select a Rofi theme |
+| `copyq toggle` | Open or hide clipboard history |
+| `flameshot gui` | Capture a screenshot |
+| `flatpak run com.tomjwatson.Emote` | Open the emoji picker |
+| `cinnamon-settings keyboard` | View and edit keyboard shortcuts |
+| `gsettings set org.cinnamon.muffin dynamic-workspaces false` | Use fixed workspaces |
+| `gsettings set org.cinnamon.desktop.wm.preferences num-workspaces 10` | Set ten workspaces |
+| `sudo apt update && sudo apt upgrade` | Update APT applications |
+| `flatpak update` | Update Flatpak applications |
+
+To retrieve the latest version of this setup:
+
+```bash
+cd ~/LMDE-Setup
+git pull --ff-only
+bash start.sh
+```
+
+Adjust the directory if you cloned the repository elsewhere.
+
+## Manual setup
+
+- Sign in to Nextcloud, choose the folders to synchronise and enable its own launch-on-startup setting.
+- Choose a Rofi theme if desired.
+- Review CopyQ history and sensitive clipboard handling preferences.
+- Configure browser accounts and other personal application settings as required.
+
+## Keeping it simple
+
+Cinnamon, Nemo, the native terminal, panels, themes, notifications, networking, power management, drivers and update management remain the responsibility of Linux Mint.
+
+MintyWM, additional application shortcuts, custom themes and optional development software are intentionally not part of this script.
+
+The individual setup steps have been used on my LMDE desktop, but the combined installer has not yet been fully tested on a fresh installation.
+
+Personal setup by Lee Matthew Jackson.
