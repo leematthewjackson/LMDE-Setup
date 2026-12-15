@@ -58,6 +58,7 @@ The script also installs curl if needed for the Brave repository setup. Firefox 
 - Removes matching conflicting native key combinations while preserving unrelated bindings.
 - Stops if an unrelated custom shortcut already uses one of the requested combinations.
 - Leaves the native Mint menu and power controls in place.
+- Sets the native window switcher style to Timeline (3D) for both Alt + Tab and Super + Tab.
 - Configures ten fixed workspaces, leaving native workspace navigation unchanged.
 
 The shortcut configuration is designed to be repeatable without adding duplicate managed entries.
@@ -89,6 +90,7 @@ Use the native Mint menu for application searches, shutdown and reboot. The term
 | `flameshot gui` | Capture a screenshot |
 | `flatpak run com.tomjwatson.Emote` | Open the emoji picker |
 | `cinnamon-settings keyboard` | View and edit keyboard shortcuts |
+| `gsettings set org.cinnamon alttab-switcher-style 'timeline'` | Set the Timeline (3D) window switcher |
 | `gsettings set org.cinnamon.muffin dynamic-workspaces false` | Use fixed workspaces |
 | `gsettings set org.cinnamon.desktop.wm.preferences num-workspaces 10` | Set ten workspaces |
 | `sudo apt update && sudo apt upgrade` | Update APT applications |
