@@ -57,6 +57,7 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 
 | Shortcut | Action |
 |---|---|
+| Super + W / Alt + F4 | Close focused window |
 | Super + Space | Rofi application launcher |
 | Super + Ctrl + V | Toggle CopyQ clipboard history |
 | Super + E | Emote emoji picker |
