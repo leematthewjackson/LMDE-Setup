@@ -103,6 +103,8 @@ def canonical(binding):
 
 
 targets = {canonical(b) for _, _, bindings in shortcuts for b in bindings}
+close_binding = canonical('<Super>w')
+targets.add(close_binding)
 managed = {(name, command) for name, command, _ in shortcuts}
 # Do not silently steal shortcuts from unrelated custom commands.
 for key in ids:
@@ -119,7 +121,13 @@ for schema in [base, base + '.wm', base + '.media-keys']:
         if key == 'custom-list' or native.get_value(key).get_type_string() != 'as':
             continue
         old = native.get_strv(key)
-        new = [b for b in old if canonical(b) not in targets]
+        if schema == base + '.wm' and key == 'close':
+            new = [b for b in old if canonical(b) not in targets or canonical(b) == close_binding]
+            for binding in ['<Alt>F4', '<Super>w']:
+                if canonical(binding) not in {canonical(b) for b in new}:
+                    new.append(binding)
+        else:
+            new = [b for b in old if canonical(b) not in targets]
         if old != new and not native.set_strv(key, new):
             raise SystemExit('Could not update native shortcut: ' + key)
 
@@ -155,6 +163,7 @@ fi
 cat <<'DONE'
 
 Setup complete.
+  Super + W              Close focused window (Alt + F4 also works)
   Super + Space          Rofi
   Super + Ctrl + V       CopyQ
   Super + E              Emote
