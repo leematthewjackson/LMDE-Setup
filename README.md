@@ -40,6 +40,8 @@ bash start.sh
 
 Run as your normal desktop user, not with sudo. The script requests sudo where required for package installation. It does not automatically reboot the machine.
 
+**After the script completes:** save your work and reboot before testing the shortcuts. Cinnamon's Grouped Window List can retain its previous Super + number bindings until the session restarts.
+
 ## What it installs
 
 | Application | Purpose | Source |
@@ -67,7 +69,8 @@ The script also installs curl if needed for the Brave repository setup. Firefox 
 - Stops if an unrelated custom shortcut already uses one of the requested combinations.
 - Leaves the native Mint menu and power controls in place, adding searchable Shutdown, Reboot and Logout entries that use Cinnamon's own confirmation dialogs.
 - Sets the native window switcher style to Timeline (3D) for both Alt + Tab and Super + Tab.
-- Configures ten fixed workspaces, leaving native workspace navigation unchanged.
+- Configures ten fixed workspaces and adds numbered switch/move shortcuts while preserving non-conflicting native workspace bindings.
+- Disables the Grouped Window List's Super + number application shortcuts, backing up any changed applet settings in the same backup directory.
 
 The shortcut configuration is designed to be repeatable without adding duplicate managed entries.
 
@@ -83,12 +86,14 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 | Super + W / Alt + F4 | Close focused window |
 | Super + Tab / Alt + Tab | Switch windows |
 | Super + Shift + Tab / Alt + Shift + Tab | Switch windows backwards |
+| Super + 1–9 / 0 | Switch to workspace 1–9 / 10 |
+| Super + Shift + 1–9 / 0 | Move focused window to workspace 1–9 / 10 |
 | Super + Ctrl + V | Toggle CopyQ clipboard history |
 | Super + E | Emote emoji picker |
 | Print Screen | Flameshot screenshot |
 | Super + Ctrl + Alt + C | Flameshot screenshot |
 
-Press **Super + Space** and search for **Shutdown** (or Power Off), **Reboot** (or Restart), or **Logout** (or Sign Out) to access the native Cinnamon confirmation dialogs. The terminal and file manager shortcuts use native Cinnamon actions, preserving existing non-conflicting bindings such as Ctrl + Alt + T. Workspace navigation remains unchanged.
+Press **Super + Space** and search for **Shutdown** (or Power Off), **Reboot** (or Restart), or **Logout** (or Sign Out) to access the native Cinnamon confirmation dialogs. The terminal and file manager shortcuts use native Cinnamon actions, preserving existing non-conflicting bindings such as Ctrl + Alt + T. The native arrow-based workspace shortcuts remain available. Numbered workspace shortcuts may clash until the final reboot. If conflicts persist, right-click a grouped application on the panel, open **Applet Preferences → Configure → General → Hot Keys**, disable the Super + number application shortcuts and reboot again.
 
 ## Useful commands
 
@@ -112,7 +117,7 @@ git pull --ff-only
 bash start.sh
 ```
 
-Adjust the directory if you cloned the repository elsewhere. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Rofi using this project, remove it and its custom shortcut separately. The installer now creates native menu power launchers, replacing the previous entries of the same name.
+Adjust the directory if you cloned the repository elsewhere. Reboot after running the updated installer to apply all shortcut changes. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Rofi using this project, remove it and its custom shortcut separately. The installer now creates native menu power launchers, replacing the previous entries of the same name.
 
 ## Manual setup
 
