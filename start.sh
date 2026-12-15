@@ -138,6 +138,10 @@ if not settings.set_strv('custom-list', ids):
 Gio.Settings.sync()
 PY
 
+# Use Cinnamon's native Timeline (3D) window switcher.
+echo '==> Configure Timeline (3D) window switcher'
+gsettings set org.cinnamon alttab-switcher-style 'timeline'
+
 # 5. Ten standard Cinnamon workspaces, with native navigation unchanged.
 echo '==> Configure ten workspaces'
 gsettings set org.cinnamon.muffin dynamic-workspaces false
