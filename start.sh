@@ -20,7 +20,7 @@ esac
 # 1. Applications (LMDE repositories and existing Flathub remote).
 echo '==> Install APT applications'
 sudo apt update
-sudo apt install copyq flameshot nextcloud-desktop micro filezilla
+sudo apt install copyq flameshot nextcloud-desktop micro filezilla vlc
 
 echo '==> Install Brave Origin from the official Brave APT repository'
 sudo apt install curl
@@ -28,6 +28,18 @@ sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://b
 sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
 sudo apt update
 sudo apt install brave-origin
+
+echo '==> Install Sublime Text from its official stable APT repository'
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc > /dev/null
+sudo tee /etc/apt/sources.list.d/sublime-text.sources > /dev/null <<'APT'
+Types: deb
+URIs: https://download.sublimetext.com/
+Suites: apt/stable/
+Signed-By: /etc/apt/keyrings/sublimehq-pub.asc
+APT
+sudo apt update
+sudo apt install sublime-text
 
 echo '==> Install Flatpak applications'
 flatpak install flathub \
