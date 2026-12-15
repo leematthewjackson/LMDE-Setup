@@ -72,6 +72,8 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 | Super + Enter | Default terminal |
 | Super + Shift + F | Home folder (Nemo) |
 | Super + W / Alt + F4 | Close focused window |
+| Super + Tab / Alt + Tab | Switch windows |
+| Super + Shift + Tab / Alt + Shift + Tab | Switch windows backwards |
 | Super + Ctrl + V | Toggle CopyQ clipboard history |
 | Super + E | Emote emoji picker |
 | Print Screen | Flameshot screenshot |
