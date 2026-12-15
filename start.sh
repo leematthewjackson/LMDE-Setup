@@ -83,14 +83,17 @@ def canonical(binding):
 
 native_shortcuts = {
     (base + '.wm', 'close'): ['<Alt>F4', '<Super>w'],
+    (base + '.wm', 'switch-windows'): ['<Alt>Tab', '<Super>Tab'],
+    (base + '.wm', 'switch-windows-backward'): ['<Shift><Alt>Tab', '<Shift><Super>Tab'],
     (base + '.media-keys', 'home'): ['<Super><Shift>f'],
     (base + '.media-keys', 'terminal'): ['<Super>Return'],
 }
 
 targets = {canonical(b) for _, _, bindings in shortcuts for b in bindings}
-# Alt+F4 is retained as a standard close-window binding, not reclaimed globally.
+# Standard Alt-based bindings are retained, not reclaimed globally.
+standard_bindings = {'<Alt>F4', '<Alt>Tab', '<Shift><Alt>Tab'}
 targets.update(canonical(b) for bindings in native_shortcuts.values()
-               for b in bindings if b != '<Alt>F4')
+               for b in bindings if b not in standard_bindings)
 managed = {(name, command) for name, command, _ in shortcuts}
 # Do not silently steal shortcuts from unrelated custom commands.
 for key in ids:
@@ -152,6 +155,8 @@ Setup complete.
   Super + Enter          Default terminal
   Super + Shift + F      Home folder (Nemo)
   Super + W              Close focused window (Alt + F4 also works)
+  Super + Tab            Switch windows (Alt + Tab also works)
+  Super + Shift + Tab    Switch windows backwards (Alt + Shift + Tab also works)
   Super + Ctrl + V       CopyQ
   Super + E              Emote
   Print                  Flameshot
