@@ -57,7 +57,7 @@ The script also installs curl if needed for the Brave repository setup. Firefox 
 - Adds the keyboard shortcuts below using Cinnamon's native settings.
 - Removes matching conflicting native key combinations while preserving unrelated bindings.
 - Stops if an unrelated custom shortcut already uses one of the requested combinations.
-- Leaves the native Mint menu and power controls in place.
+- Leaves the native Mint menu and power controls in place, adding searchable Shutdown, Reboot and Logout entries that use Cinnamon's own confirmation dialogs.
 - Sets the native window switcher style to Timeline (3D) for both Alt + Tab and Super + Tab.
 - Configures ten fixed workspaces, leaving native workspace navigation unchanged.
 
@@ -80,7 +80,7 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 | Print Screen | Flameshot screenshot |
 | Super + Ctrl + Alt + C | Flameshot screenshot |
 
-Use the native Mint menu for application searches, shutdown and reboot. The terminal and file manager shortcuts use native Cinnamon actions, preserving existing non-conflicting bindings such as Ctrl + Alt + T. Workspace navigation remains unchanged.
+Press **Super + Space** and search for **Shutdown** (or Power Off), **Reboot** (or Restart), or **Logout** (or Sign Out) to access the native Cinnamon confirmation dialogs. The terminal and file manager shortcuts use native Cinnamon actions, preserving existing non-conflicting bindings such as Ctrl + Alt + T. Workspace navigation remains unchanged.
 
 ## Useful commands
 
@@ -104,7 +104,7 @@ git pull --ff-only
 bash start.sh
 ```
 
-Adjust the directory if you cloned the repository elsewhere. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Rofi using this project, remove it and its custom shortcut and power launchers separately.
+Adjust the directory if you cloned the repository elsewhere. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Rofi using this project, remove it and its custom shortcut separately. The installer now creates native menu power launchers, replacing the previous entries of the same name.
 
 ## Manual setup
 
